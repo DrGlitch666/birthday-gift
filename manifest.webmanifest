@@ -1,0 +1,16 @@
+{
+  "name": "生日快乐 · 只属于你的礼物",
+  "short_name": "生日快乐",
+  "description": "一份只属于你的生日礼物",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120d16",
+  "theme_color": "#120d16",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

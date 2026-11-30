@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#140f18" />
+  <title>生日快乐</title>
+  <meta name="description" content="一份只属于你的生日礼物" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="生日快乐 · 一份只属于你的礼物" />
+  <meta property="og:description" content="打开它，就知道我有多喜欢你。" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="is-locked">
+
+  <noscript>
+    <p class="noscript">这个页面需要开启 JavaScript 才能打开哦。</p>
+  </noscript>
+
+  <!-- ============ 封面 ============ -->
+  <section class="cover" id="cover" aria-label="礼物封面">
+    <div class="cover__glow" aria-hidden="true"></div>
+    <div class="cover__inner">
+      <p class="cover__eyebrow">FOR MY DEAREST</p>
+      <h1 class="cover__name" id="coverName">小可爱</h1>
+      <p class="cover__sub" id="coverSub">一份只属于你的生日礼物</p>
+      <button class="enter" id="enterBtn" type="button">
+        <span id="enterLabel">轻触开启</span>
+        <span class="enter__heart" aria-hidden="true">❤</span>
+      </button>
+      <p class="cover__hint" id="coverHint">戴上耳机，找一个安静的地方</p>
+    </div>
+  </section>
+
+  <!-- ============ 正文 ============ -->
+  <main class="main" id="main" aria-hidden="true" inert>
+
+    <!-- 在一起的天数 -->
+    <section class="section section--intro">
+      <p class="kicker">SINCE <span id="sinceText"></span></p>
+
+      <div class="counter glass reveal" id="counter">
+        <p class="counter__label">我们在一起的第</p>
+        <p class="counter__num">
+          <span id="daysNum">0</span><span class="counter__unit">天</span>
+        </p>
+        <p class="counter__meta" id="counterMeta"></p>
+      </div>
+
+      <div class="live">
+        <p class="live__clock">
+          <span class="live__label">此刻</span>
+          <span id="liveClock">00:00:00</span>
+        </p>
+        <p class="live__line" id="liveLine"></p>
+      </div>
+
+      <p class="birthday-line" id="birthdayLine" hidden></p>
+    </section>
+
+    <!-- 时间轴 -->
+    <section class="section" id="timelineSection">
+      <h2 class="section__title reveal">我们的时间轴</h2>
+      <p class="section__sub reveal">那些我偷偷记下来的日子</p>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- 照片墙 -->
+    <section class="section" id="photoSection">
+      <h2 class="section__title reveal">关于我们</h2>
+      <p class="section__sub reveal">每一张，我都舍不得删</p>
+      <div class="photo-grid" id="photoGrid"></div>
+    </section>
+
+    <!-- 情书 -->
+    <section class="section" id="letterSection">
+      <h2 class="section__title reveal">写给你的信</h2>
+      <div class="letter glass reveal" id="letter"></div>
+    </section>
+
+    <!-- 结尾 -->
+    <section class="section section--end">
+      <p class="kicker">HAPPY BIRTHDAY</p>
+      <h2 class="end-title reveal">生日快乐<br /><span class="end-name" id="endName"></span></h2>
+      <div class="end-wish reveal" id="endWish"></div>
+      <p class="end-sign" id="endSign"></p>
+      <button class="end-heart" id="heartBtn" type="button" aria-label="送出一颗心">❤</button>
+      <p class="end-foot" id="endFoot"></p>
+    </section>
+
+  </main>
+
+  <!-- 粒子层 / 音乐按钮 / 灯箱 / 密码锁 -->
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <button class="music" id="musicBtn" type="button" aria-label="音乐开关" aria-pressed="false" hidden>♪</button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看照片" hidden>
+    <button class="lightbox__close" id="lbClose" type="button" aria-label="关闭">✕</button>
+    <div class="lightbox__img-wrap"><img id="lbImg" alt="" hidden /></div>
+    <div class="lightbox__ph" id="lbPh" hidden></div>
+    <p class="lightbox__cap" id="lbCap"></p>
+  </div>
+
+  <div class="gate" id="gate" hidden>
+    <div class="gate__card">
+      <h2 class="gate__title">等一下</h2>
+      <p class="gate__hint" id="gateHint"></p>
+      <input class="gate__input" id="gateInput" type="text" inputmode="numeric" autocomplete="off"
+             placeholder="输入答案" aria-label="答案" />
+      <button class="gate__btn" id="gateBtn" type="button">进入</button>
+      <p class="gate__err" id="gateErr" role="alert"></p>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# 本地测试产物 / 预览文件，不要部署
+.tmp/
+_preview.html
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini
