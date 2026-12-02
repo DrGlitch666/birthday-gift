@@ -92,8 +92,8 @@ python -m http.server 8000
 
 ```js
 photos: [
-  { src: "assets/img/photos/1.jpg", caption: "第一次一起看海" },
-  { src: "assets/img/photos/2.jpg", caption: "偷拍的你" }
+  { src: "assets/img/photos/1.jpg", caption: "照片说明 1" },
+  { src: "assets/img/photos/2.jpg", caption: "照片说明 2" }
 ]
 ```
 

@@ -73,18 +73,18 @@ window.GIFT_CONFIG = {
     }
   ],
 
-  /* ---------- 7. 照片墙（示例，请替换） ----------
-   * 把照片放进 assets/img/photos/ 目录，然后给每张填 src，
-   * 例如：{ src: "assets/img/photos/1.jpg", caption: "第一次一起看海" }
-   * 不填 src 会显示「待替换」的渐变占位卡。
+  /* ---------- 7. 照片墙 ----------
+   * 把照片放进 assets/img/photos/ 目录，然后给每张填 src 和 caption：
+   *   { src: "assets/img/photos/1.jpg", caption: "照片的说明" }
+   * 现在先留空：页面会显示「照片待替换」的占位卡，不会出现虚构的回忆文案。
    * ------------------------------------------------------------ */
   photos: [
-    { src: "", caption: "第一次一起看海" },
-    { src: "", caption: "你最喜欢的那个下午" },
-    { src: "", caption: "一起走过的街" },
-    { src: "", caption: "偷拍的你" },
-    { src: "", caption: "第一张合照" },
-    { src: "", caption: "想再去一次的地方" }
+    { src: "", caption: "" },
+    { src: "", caption: "" },
+    { src: "", caption: "" },
+    { src: "", caption: "" },
+    { src: "", caption: "" },
+    { src: "", caption: "" }
   ],
 
   /* ---------- 8. 情书（会一个字一个字打出来） ---------- */
