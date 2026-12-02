@@ -103,14 +103,11 @@
     var line = $('#birthdayLine');
     if (!line) return;
     if (!birthday) { line.hidden = true; return; }
+    // 只在生日当天显示一句祝福，平时不显示（不再做倒数）
+    var isBirthday = now.getMonth() === birthday.getMonth() && now.getDate() === birthday.getDate();
+    if (!isBirthday) { line.hidden = true; return; }
     line.hidden = false;
-    var today = startOfDay(now);
-    var next = new Date(now.getFullYear(), birthday.getMonth(), birthday.getDate());
-    if (next < today) next = new Date(now.getFullYear() + 1, birthday.getMonth(), birthday.getDate());
-    var left = diffDays(today, next);
-    line.textContent = left === 0
-      ? '今天是你的生日，' + NAME + '，生日快乐。'
-      : '距离你的生日还有 ' + left + ' 天';
+    line.textContent = '今天是你的生日，' + NAME + '，生日快乐。';
   }
 
   function initLive() {
