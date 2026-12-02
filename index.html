@@ -82,6 +82,30 @@
       <div class="letter glass reveal" id="letter"></div>
     </section>
 
+    <!-- 小游戏：记忆配对 -->
+    <section class="section" id="gameSection">
+      <h2 class="section__title reveal" id="gameTitle">给你留了一个小游戏</h2>
+      <p class="section__sub reveal" id="gameSub">翻开卡片，把一样的图案配成一对</p>
+
+      <div class="game glass reveal" id="game">
+        <div class="game__head">
+          <span class="game__stat" id="gameStat">已配对 0 / 6</span>
+          <span class="game__flips" id="gameFlips">翻开 0 次</span>
+        </div>
+
+        <div class="game__board" id="gameBoard"></div>
+
+        <p class="game__cheer" id="gameCheer" role="status" aria-live="polite">翻开第一张试试？</p>
+
+        <div class="game__reward" id="gameReward" hidden>
+          <p class="game__reward-kicker">PAIRS COMPLETE</p>
+          <h3 class="game__reward-title" id="gameRewardTitle">全部配对成功</h3>
+          <div class="game__reward-text" id="gameRewardText"></div>
+          <button class="game__replay" id="gameReplay" type="button">再玩一次</button>
+        </div>
+      </div>
+    </section>
+
     <!-- 结尾 -->
     <section class="section section--end">
       <p class="kicker">HAPPY BIRTHDAY</p>

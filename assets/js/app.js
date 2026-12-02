@@ -707,6 +707,176 @@
     }
   }
 
+  /* ---------------- 小游戏：记忆配对 ---------------- */
+  function initGame() {
+    var box = $('#game');
+    if (!box) return;
+    var cfg = CFG.game || {};
+    if (cfg.enabled === false) {
+      var section = $('#gameSection');
+      if (section) section.hidden = true;
+      return;
+    }
+
+    var DEFAULT_SYMBOLS = ['🌹', '🍓', '🌙', '⭐', '🎀', '🍬'];
+    var symbols = (Array.isArray(cfg.symbols) && cfg.symbols.length ? cfg.symbols : DEFAULT_SYMBOLS)
+      .slice(0, 8);
+    if (symbols.length < 2) symbols = DEFAULT_SYMBOLS;
+    var pairs = symbols.length;
+    var encouragements = (Array.isArray(cfg.encouragements) && cfg.encouragements.length)
+      ? cfg.encouragements : ['这一张，翻得真好看。'];
+    var matchedLines = (Array.isArray(cfg.matched) && cfg.matched.length)
+      ? cfg.matched : ['这一对，被我们找到了。'];
+
+    var board = $('#gameBoard');
+    var statEl = $('#gameStat');
+    var flipsEl = $('#gameFlips');
+    var cheerEl = $('#gameCheer');
+    var rewardEl = $('#gameReward');
+    var rewardText = $('#gameRewardText');
+    var rewardTitle = $('#gameRewardTitle');
+    var replayBtn = $('#gameReplay');
+    var titleEl = $('#gameTitle');
+    var subEl = $('#gameSub');
+
+    if (titleEl && cfg.title) titleEl.textContent = cfg.title;
+    if (subEl && cfg.subtitle) subEl.textContent = cfg.subtitle;
+    if (rewardTitle && cfg.rewardTitle) rewardTitle.textContent = cfg.rewardTitle;
+    if (replayBtn && cfg.replayText) replayBtn.textContent = cfg.replayText;
+
+    var deck = [];
+    var cards = [];
+    var firstCard = null;
+    var lock = false;
+    var matched = 0;
+    var flips = 0;
+    var cheerIdx = 0;
+    var matchIdx = 0;
+
+    function buildDeck() {
+      deck = [];
+      symbols.forEach(function (symbol) { deck.push(symbol, symbol); });
+      for (var i = deck.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = deck[i];
+        deck[i] = deck[j];
+        deck[j] = tmp;
+      }
+    }
+
+    function updateStats() {
+      if (statEl) statEl.textContent = '已配对 ' + matched + ' / ' + pairs;
+      if (flipsEl) flipsEl.textContent = '翻开 ' + flips + ' 次';
+    }
+
+    function cheer(text) {
+      if (!cheerEl || !text) return;
+      cheerEl.classList.remove('is-pop');
+      void cheerEl.offsetWidth; // 强制重排，让动画每次都能重播
+      cheerEl.textContent = text;
+      cheerEl.classList.add('is-pop');
+    }
+
+    function render() {
+      if (!board) return;
+      board.innerHTML = '';
+      cards = deck.map(function (symbol, index) {
+        var btn = el('button', 'g-card');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', '第 ' + (index + 1) + ' 张卡片');
+        var inner = el('span', 'g-card__inner');
+        inner.appendChild(el('span', 'g-card__face g-card__face--back', '❤'));
+        inner.appendChild(el('span', 'g-card__face g-card__face--front', symbol));
+        btn.appendChild(inner);
+        var card = { symbol: symbol, index: index, matched: false, flipped: false, el: btn };
+        btn.addEventListener('click', function () { pick(card); });
+        board.appendChild(btn);
+        return card;
+      });
+    }
+
+    function pick(card) {
+      if (lock || !card || card.matched || card.flipped) return;
+      card.flipped = true;
+      card.el.classList.add('is-flipped');
+      card.el.setAttribute('aria-label', '第 ' + (card.index + 1) + ' 张卡片，' + card.symbol);
+      flips += 1;
+      updateStats();
+      cheer(encouragements[cheerIdx % encouragements.length]); // 每行动一次都有鼓励
+      cheerIdx += 1;
+
+      if (!firstCard) { firstCard = card; return; }
+
+      var a = firstCard;
+      var b = card;
+      firstCard = null;
+      lock = true;
+
+      if (a.symbol === b.symbol) {
+        window.setTimeout(function () {
+          a.matched = b.matched = true;
+          a.el.classList.add('is-matched');
+          b.el.classList.add('is-matched');
+          a.el.disabled = true;
+          b.el.disabled = true;
+          matched += 1;
+          updateStats();
+          cheer(matchedLines[matchIdx % matchedLines.length]);
+          matchIdx += 1;
+          lock = false;
+          if (matched === pairs) win();
+        }, reduce ? 0 : 420);
+      } else {
+        window.setTimeout(function () {
+          [a, b].forEach(function (item) {
+            item.flipped = false;
+            item.el.classList.remove('is-flipped');
+            item.el.setAttribute('aria-label', '第 ' + (item.index + 1) + ' 张卡片');
+          });
+          lock = false;
+        }, reduce ? 200 : 950);
+      }
+    }
+
+    function win() {
+      window.setTimeout(function () {
+        var rect = box.getBoundingClientRect();
+        FX.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+        box.classList.add('is-won');
+        if (rewardText) {
+          rewardText.innerHTML = '';
+          (Array.isArray(cfg.reward) ? cfg.reward : []).forEach(function (paragraph) {
+            rewardText.appendChild(el('p', null, paragraph));
+          });
+        }
+        if (rewardEl) rewardEl.hidden = false;
+      }, reduce ? 0 : 620);
+    }
+
+    function restart() {
+      matched = 0;
+      flips = 0;
+      firstCard = null;
+      lock = false;
+      cheerIdx = 0;
+      matchIdx = 0;
+      box.classList.remove('is-won');
+      if (rewardEl) rewardEl.hidden = true;
+      buildDeck();
+      render();
+      updateStats();
+      cheer(cfg.startHint || '翻开第一张试试？');
+      var top = box.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    if (replayBtn) replayBtn.addEventListener('click', restart);
+    buildDeck();
+    render();
+    updateStats();
+    cheer(cfg.startHint || '翻开第一张试试？');
+  }
+
   /* ---------------- 启动 ---------------- */
   safe(initText);
   safe(function () { window.__giftMusic = createMusic(); });
@@ -718,6 +888,7 @@
   safe(initTimeline);
   safe(initPhotos);
   safe(initLetter);
+  safe(initGame);
   safe(initReveal);
   safe(function () {
     var btn = $('#heartBtn');
