@@ -350,14 +350,6 @@ body.is-locked { overflow: hidden; height: 100dvh; }
   transition: opacity .45s var(--ease);
 }
 
-.birthday-line {
-  margin: 20px 0 0;
-  font-size: .82rem;
-  letter-spacing: .1em;
-  text-align: center;
-  color: var(--rose);
-}
-
 /* 时间轴 */
 .timeline {
   position: relative;

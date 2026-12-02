@@ -44,8 +44,7 @@
   function diffDays(from, to) { return Math.round((startOfDay(to) - startOfDay(from)) / 86400000); }
   function fmtCN(d) { return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
 
-  var since = parseDate(CFG.since) || new Date(2023, 4, 20);
-  var birthday = parseDate(CFG.birthday);
+  var since = parseDate(CFG.since) || new Date(2021, 1, 8);
   var NAME = CFG.name || '你';
 
   /* ---------------- 文案填充 ---------------- */
@@ -98,24 +97,12 @@
     });
   }
 
-  /* ---------------- 此刻 / 生日倒数 / 小句子 ---------------- */
-  function updateBirthday(now) {
-    var line = $('#birthdayLine');
-    if (!line) return;
-    if (!birthday) { line.hidden = true; return; }
-    // 只在生日当天显示一句祝福，平时不显示（不再做倒数）
-    var isBirthday = now.getMonth() === birthday.getMonth() && now.getDate() === birthday.getDate();
-    if (!isBirthday) { line.hidden = true; return; }
-    line.hidden = false;
-    line.textContent = '今天是你的生日，' + NAME + '，生日快乐。';
-  }
-
+  /* ---------------- 此刻 / 小句子 ---------------- */
   function initLive() {
     var clock = $('#liveClock');
     function tick() {
       var now = new Date();
       if (clock) clock.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
-      updateBirthday(now);
     }
     tick();
     window.setInterval(tick, 1000);
