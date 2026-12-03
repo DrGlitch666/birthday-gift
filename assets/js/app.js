@@ -189,7 +189,7 @@
     var startX = 0;
     var startY = 0;
     var suppressClick = false;
-    var interval = Math.max(1800, Number(cfg.interval) || 4200);
+    var interval = Math.max(1800, Number(cfg.interval) || 3600);
 
     photos.forEach(function (photo, i) {
       var btn = el('button', 'moment');
