@@ -73,11 +73,21 @@ window.GIFT_CONFIG = {
     }
   ],
 
-  /* ---------- 7. 照片墙 ----------
-   * 把照片放进 assets/img/photos/ 目录，然后给每张填 src 和 caption：
-   *   { src: "assets/img/photos/1.jpg", caption: "照片的说明" }
-   * 现在先留空：页面会显示「照片待替换」的占位卡，不会出现虚构的回忆文案。
+  /* ---------- 7. 美好瞬间（横向轮播） ----------
+   * 把照片放进 assets/img/photos/ 目录，然后给每张填 src（caption 可留空）：
+   *   { src: "assets/img/photos/1.jpg", caption: "" }
+   * 轮播每隔 moments.interval 毫秒自动切下一张；左右两侧是虚化的前后张；
+   * 点中间那张可以放大。现在照片还是占位图，填了 src 就会自动替换。
    * ------------------------------------------------------------ */
+  moments: {
+    title: "美好瞬间",
+    lines: [
+      "时间过得很快，快到我来不及把每个瞬间都记清楚。",
+      "所以我把它们留下来，一张一张，都是和你在一起的日子。"
+    ],
+    interval: 4200
+  },
+
   photos: [
     { src: "", caption: "" },
     { src: "", caption: "" },

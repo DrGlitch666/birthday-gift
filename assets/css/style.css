@@ -404,16 +404,33 @@ body.is-locked { overflow: hidden; height: 100dvh; }
   color: var(--muted);
 }
 
-/* 照片墙 */
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+/* 美好瞬间：横向轮播 */
+.moment-lines {
+  margin: 14px 0 28px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: .86rem;
+  line-height: 2;
+  letter-spacing: .05em;
+  color: var(--muted);
 }
-.photo {
+.moment-lines p { margin: 0; }
+.moment-lines p + p { margin-top: 2px; }
+
+.carousel { position: relative; }
+
+.carousel__stage {
   position: relative;
-  display: block;
   width: 100%;
+  aspect-ratio: 10 / 9;
+  overflow: hidden;
+}
+
+.moment {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 72%;
   aspect-ratio: 4 / 5;
   padding: 0;
   overflow: hidden;
@@ -425,21 +442,20 @@ body.is-locked { overflow: hidden; height: 100dvh; }
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
-  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, .9);
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  transform: translateX(-50%);
+  transform-origin: center center;
+  box-shadow: 0 26px 60px -30px rgba(0, 0, 0, .95);
+  transition: transform .7s var(--ease), opacity .7s var(--ease), filter .7s var(--ease);
+  will-change: transform, opacity, filter;
 }
-.photo:active { transform: scale(.97); }
-.photo img {
+.moment.is-current { cursor: zoom-in; }
+.moment img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .6s var(--ease);
 }
-.photo--ph {
-  background-image: linear-gradient(150deg, var(--c1, #3b2430), var(--c2, #6d3a4c));
-}
-.photo__ph {
+.moment__ph {
   position: absolute;
   inset: 0;
   display: flex;
@@ -448,29 +464,40 @@ body.is-locked { overflow: hidden; height: 100dvh; }
   justify-content: center;
   gap: 8px;
 }
-.photo__num {
+.moment__num {
   font-family: var(--font-serif);
   font-size: 1.7rem;
   letter-spacing: .12em;
-  color: rgba(255, 255, 255, .56);
+  color: rgba(255, 255, 255, .58);
 }
-.photo__tip {
-  font-size: .58rem;
-  letter-spacing: .24em;
-  text-indent: .24em;
-  color: rgba(255, 255, 255, .4);
+.moment__tip {
+  font-size: .56rem;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  color: rgba(255, 255, 255, .42);
 }
-.photo__cap {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 28px 10px 9px;
-  font-size: .68rem;
-  letter-spacing: .06em;
-  text-align: left;
-  color: rgba(255, 255, 255, .92);
-  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .66));
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.carousel__dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(248, 239, 231, .22);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background .3s, transform .3s;
+}
+.carousel__dot.is-active {
+  background: var(--rose);
+  transform: scale(1.35);
 }
 
 /* 情书 */
@@ -753,17 +780,15 @@ body.is-locked { overflow: hidden; height: 100dvh; }
 
 /* ---------- 触摸设备上的 hover 反馈 ---------- */
 @media (hover: hover) {
-  .photo:hover { transform: translateY(-3px); box-shadow: 0 24px 50px -28px rgba(0, 0, 0, .95); }
-  .photo:hover img { transform: scale(1.04); }
   .enter:hover { border-color: rgba(242, 166, 184, .75); }
   .music:hover { color: #fff; }
+  .carousel:hover .moment.is-current { transform: translateX(-50%) scale(1.01); }
 }
 
 /* ---------- 宽屏增强 ---------- */
 @media (min-width: 720px) {
   .section { padding: 84px 32px; }
   .section--intro { padding-top: 96px; }
-  .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .letter { padding: 38px 34px; }
   .letter__p { font-size: 1rem; }
 }

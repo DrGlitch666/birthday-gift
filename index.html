@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261205" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206" />
 </head>
 <body class="is-locked">
 
@@ -67,11 +67,15 @@
       <ol class="timeline" id="timeline"></ol>
     </section>
 
-    <!-- 照片墙 -->
-    <section class="section" id="photoSection">
-      <h2 class="section__title reveal">关于我们</h2>
-      <p class="section__sub reveal">每一张，我都舍不得删</p>
-      <div class="photo-grid" id="photoGrid"></div>
+    <!-- 美好瞬间：横向轮播 -->
+    <section class="section" id="momentSection">
+      <h2 class="section__title reveal" id="momentTitle">美好瞬间</h2>
+      <div class="moment-lines reveal" id="momentLines"></div>
+
+      <div class="carousel reveal" id="carousel" aria-roledescription="carousel" aria-label="美好瞬间">
+        <div class="carousel__stage" id="carouselStage"></div>
+        <div class="carousel__dots" id="carouselDots"></div>
+      </div>
     </section>
 
     <!-- 情书 -->
@@ -139,7 +143,7 @@
     </div>
   </div>
 
-  <script src="assets/js/config.js?v=20261205"></script>
-  <script src="assets/js/app.js?v=20261205"></script>
+  <script src="assets/js/config.js?v=20261206"></script>
+  <script src="assets/js/app.js?v=20261206"></script>
 </body>
 </html>

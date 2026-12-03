@@ -155,20 +155,46 @@
     ['#252b3a', '#4b5f8a']
   ];
 
-  function initPhotos() {
-    var grid = $('#photoGrid');
+  /* ---------------- 美好瞬间：横向轮播 ---------------- */
+  var momentControls = { pause: function () {}, resume: function () {} };
+
+  function initMoments() {
+    var box = $('#carousel');
     var photos = CFG.photos || [];
-    if (!grid) return;
+    if (!box) return;
     if (!photos.length) {
-      var sec = $('#photoSection');
+      var sec = $('#momentSection');
       if (sec) sec.hidden = true;
       return;
     }
 
+    var cfg = CFG.moments || {};
+    var titleEl = $('#momentTitle');
+    var linesBox = $('#momentLines');
+    if (titleEl && cfg.title) titleEl.textContent = cfg.title;
+    if (linesBox) {
+      linesBox.innerHTML = '';
+      (Array.isArray(cfg.lines) ? cfg.lines : []).forEach(function (line) {
+        linesBox.appendChild(el('p', null, line));
+      });
+    }
+
+    var stage = $('#carouselStage');
+    var dotsBox = $('#carouselDots');
+    var slides = [];
+    var dots = [];
+    var current = 0;
+    var timer = 0;
+    var dragging = false;
+    var startX = 0;
+    var startY = 0;
+    var suppressClick = false;
+    var interval = Math.max(1800, Number(cfg.interval) || 4200);
+
     photos.forEach(function (photo, i) {
-      var btn = el('button', 'photo reveal');
+      var btn = el('button', 'moment');
       btn.type = 'button';
-      btn.style.transitionDelay = (i % 3) * 60 + 'ms';
+      btn.setAttribute('aria-label', '第 ' + (i + 1) + ' 张照片');
 
       if (photo.src) {
         var img = el('img');
@@ -179,19 +205,108 @@
         btn.appendChild(img);
       } else {
         var pal = PALETTES[i % PALETTES.length];
-        btn.classList.add('photo--ph');
-        btn.style.setProperty('--c1', pal[0]);
-        btn.style.setProperty('--c2', pal[1]);
-        var holder = el('div', 'photo__ph');
-        holder.appendChild(el('span', 'photo__num', pad2(i + 1)));
-        holder.appendChild(el('span', 'photo__tip', '照片待替换'));
+        var holder = el('div', 'moment__ph');
+        holder.style.background = 'linear-gradient(150deg,' + pal[0] + ',' + pal[1] + ')';
+        holder.appendChild(el('span', 'moment__num', pad2(i + 1)));
+        holder.appendChild(el('span', 'moment__tip', '照片待替换'));
         btn.appendChild(holder);
       }
 
-      if (photo.caption) btn.appendChild(el('span', 'photo__cap', photo.caption));
-      btn.addEventListener('click', function () { openLightbox(photo, i); });
-      grid.appendChild(btn);
+      btn.addEventListener('click', function () { onSlideClick(i); });
+      stage.appendChild(btn);
+      slides.push(btn);
     });
+
+    if (dotsBox && photos.length > 1) {
+      photos.forEach(function (photo, i) {
+        var dot = el('button', 'carousel__dot');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 张');
+        dot.addEventListener('click', function () { go(i); });
+        dotsBox.appendChild(dot);
+        dots.push(dot);
+      });
+    }
+
+    function diffOf(i) {
+      var total = slides.length;
+      var diff = i - current;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      return diff;
+    }
+
+    function update() {
+      slides.forEach(function (slide, i) {
+        var diff = diffOf(i);
+        var abs = Math.abs(diff);
+        slide.style.transform = 'translateX(-50%) translateX(' + (diff * 88) + '%) scale(' + (diff === 0 ? 1 : 0.9) + ')';
+        slide.style.opacity = diff === 0 ? '1' : (abs === 1 ? '0.55' : '0');
+        slide.style.filter = diff === 0 ? 'none' : 'blur(5px) brightness(.6)';
+        slide.style.zIndex = String(10 - abs);
+        slide.style.pointerEvents = abs <= 1 ? 'auto' : 'none';
+        slide.classList.toggle('is-current', diff === 0);
+        slide.setAttribute('aria-hidden', diff === 0 ? 'false' : 'true');
+      });
+      dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === current); });
+    }
+
+    function stopTimer() {
+      if (timer) { window.clearInterval(timer); timer = 0; }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (reduce || slides.length < 2) return;
+      timer = window.setInterval(function () {
+        current = (current + 1) % slides.length;
+        update();
+      }, interval);
+    }
+
+    function go(index) {
+      current = (index + slides.length) % slides.length;
+      update();
+      startTimer();
+    }
+
+    function onSlideClick(i) {
+      if (suppressClick) { suppressClick = false; return; }
+      if (i === current) openLightbox(photos[i], i);
+      else go(i);
+    }
+
+    // 手机左右滑动切换
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+    stage.addEventListener('pointerup', function (e) {
+      if (!dragging) return;
+      dragging = false;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        suppressClick = true;
+        window.setTimeout(function () { suppressClick = false; }, 360);
+        go(current + (dx < 0 ? 1 : -1));
+      }
+    });
+    stage.addEventListener('pointercancel', function () { dragging = false; });
+
+    // 悬停、切后台、灯箱打开时暂停自动切换
+    box.addEventListener('mouseenter', stopTimer);
+    box.addEventListener('mouseleave', startTimer);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopTimer();
+      else startTimer();
+    });
+    momentControls.pause = stopTimer;
+    momentControls.resume = startTimer;
+
+    update();
+    startTimer();
   }
 
   var lightboxReady = false;
@@ -230,11 +345,13 @@
     cap.textContent = photo.caption || '';
     lb.hidden = false;
     document.body.classList.add('is-locked');
+    momentControls.pause();
     window.requestAnimationFrame(function () { lb.classList.add('is-open'); });
   }
   function closeLightbox(lb) {
     lb.classList.remove('is-open');
     document.body.classList.remove('is-locked');
+    momentControls.resume();
     window.setTimeout(function () { lb.hidden = true; }, 360);
   }
 
@@ -870,7 +987,7 @@
   safe(initCounter);
   safe(initLive);
   safe(initTimeline);
-  safe(initPhotos);
+  safe(initMoments);
   safe(initLetter);
   safe(initGame);
   safe(initReveal);
